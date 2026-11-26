@@ -21,7 +21,7 @@ It was made because a workplace rota system couldn't be trusted, and a personal 
 ## Requirements
 
 - Android 12 or later (the status-bar timer chip needs Android 16; older versions show it in the notification instead).
-- A [Shelly BLU Button1](https://www.shelly.com/) (or another button that sends **unencrypted BTHome v2** – untested).
+- A [Shelly BLU Button1](https://www.shelly.com/) ([Amazon UK](https://amzn.eu/d/031oNwKR)) (or another button that sends **unencrypted BTHome v2** – untested).
 
 ## Install
 
