@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- terminal corner brackets -->
+    <path android:strokeColor="#FF1F7A43" android:strokeWidth="2.2" android:strokeLineCap="square"
+        android:pathData="M31,38V31H38M70,31H77V38M77,70V77H70M38,77H31V70" />
+    <!-- dial -->
+    <path android:strokeColor="#FF3BE07A" android:strokeWidth="4"
+        android:pathData="M54,33a21,21 0,1 0,0.01 0z" />
+    <!-- hour ticks -->
+    <path android:strokeColor="#FF3BE07A" android:strokeWidth="2.4" android:strokeLineCap="square"
+        android:pathData="M54,38V41.5M70,54H66.5M54,70V66.5M38,54H41.5" />
+    <!-- hands -->
+    <path android:strokeColor="#FF3BE07A" android:strokeWidth="3.4" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M54,44V54L61.5,59" />
+    <!-- centre button -->
+    <path android:fillColor="#FFFFB13B" android:pathData="M54,51.2a2.8,2.8 0,1 0,0.01 0z" />
+    <!-- scanlines -->
+    <path android:strokeColor="#66060D09" android:strokeWidth="1"
+        android:pathData="M24,36H84M24,42H84M24,48H84M24,54H84M24,60H84M24,66H84M24,72H84" />
+</vector>
