@@ -53,6 +53,10 @@ No Gradle – one shell script. See [Building from source](docs/MANUAL.md#14-bui
 ANDROID_HOME=~/Android/Sdk ./build.sh
 ```
 
+## Made with Claude
+
+Button Log was designed and built in conversation with [Claude](https://claude.ai), Anthropic's AI assistant – from the Bluetooth decoding and shift rules to the skins and this manual. The ideas, requirements and real-world testing are mine; Claude wrote the code.
+
 ## Licence
 
 Code: [MIT](LICENSE). Bundled fonts (VT323, IBM Plex Mono, Orbitron): SIL Open Font License 1.1 – see [third_party/fonts](third_party/fonts).
