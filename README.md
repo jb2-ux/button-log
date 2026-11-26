@@ -33,11 +33,17 @@ Full instructions are in the **[manual](docs/MANUAL.md)**.
 
 ## Quick reference
 
+<img src="docs/images/button.png" width="220" align="right" alt="Shelly BLU Button1 clipped to a lanyard badge holder">
+
 | Press | Does |
 |---|---|
 | 1 click | **In** (one buzz) |
 | 2 clicks | **Out** for a break (two buzzes) |
 | Hold | **Out and end of shift** (long buzz) – removes the status-bar timer |
+
+Clip the button to your lanyard or badge holder and it's always to hand.
+
+<br clear="right">
 
 ## Building
 
