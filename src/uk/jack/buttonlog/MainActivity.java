@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
     private final TextView[] tabs = new TextView[TAB_NAMES.length];
     private final View[] pages = new View[TAB_NAMES.length];
 
+    private TextView inBtn, outBtn, endBtn;
     private TextView stateView, sinceView, timerView, timerLabel, noticeView;
     private TextView vShift, vShiftLabel, vToday, vFirst, vLast, vSessions;
     private Ui.Timeline timeline;
@@ -200,7 +201,26 @@ public class MainActivity extends Activity {
         hero.addView(timerView, Ui.block(10));
         timerLabel = Ui.label(this, "");
         hero.addView(timerLabel);
-        p.addView(hero);
+        // hero panel on the left, IN / OUT / END SHIFT buttons on the right
+        LinearLayout heroRow = new LinearLayout(this);
+        heroRow.setOrientation(LinearLayout.HORIZONTAL);
+        heroRow.addView(hero, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+        LinearLayout pad = new LinearLayout(this);
+        pad.setOrientation(LinearLayout.VERTICAL);
+        inBtn = pressButton("IN", TallyCore.SINGLE);
+        outBtn = pressButton("OUT", TallyCore.DOUBLE);
+        endBtn = pressButton("END\nSHIFT", TallyCore.LONG);
+        pad.addView(inBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        LinearLayout.LayoutParams mid = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+        mid.topMargin = Ui.dp(8);
+        mid.bottomMargin = Ui.dp(8);
+        pad.addView(outBtn, mid);
+        pad.addView(endBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        LinearLayout.LayoutParams padLp = new LinearLayout.LayoutParams(Ui.dp(108), LinearLayout.LayoutParams.MATCH_PARENT);
+        padLp.leftMargin = Ui.dp(10);
+        heroRow.addView(pad, padLp);
+        p.addView(heroRow, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         LinearLayout day = Ui.panel(this);
         day.addView(Ui.label(this, "TODAY 00:00 - 24:00"));
@@ -234,7 +254,7 @@ public class MainActivity extends Activity {
         noticeView.setPadding(Ui.dp(12), Ui.dp(10), Ui.dp(12), Ui.dp(10));
         p.addView(noticeView, Ui.block(10));
 
-        TextView key = Ui.label(this, "1x CLICK = IN    2x = OUT (BREAK)    HOLD = END SHIFT");
+        TextView key = Ui.label(this, "BUTTON: 1x = IN    2x = OUT    HOLD = END SHIFT");
         key.setLetterSpacing(0.04f);
         key.setGravity(Gravity.CENTER);
         p.addView(key, Ui.block(12));
@@ -373,6 +393,20 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", currentTab);
+    }
+
+    /** On-screen equivalent of a button press: single = IN, double = OUT, long = END SHIFT. */
+    private TextView pressButton(String label, final int code) {
+        TextView b = Ui.button(this, label, new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                ScanService.appPress(MainActivity.this, code);
+                refresh();
+            }
+        });
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, Ui.dsp(30) * (Ui.skin.displayScale < 1f ? 1.1f : 1f));
+        b.setLineSpacing(0, 0.85f);
+        b.setPadding(Ui.dp(4), Ui.dp(6), Ui.dp(4), Ui.dp(6));
+        return b;
     }
 
     private void selectTab(int idx) {
@@ -595,6 +629,11 @@ public class MainActivity extends Activity {
             Ui.glow(timerView, Ui.DIM);
             timerLabel.setText("CLICK ONCE TO CLOCK IN");
         }
+
+        // show which state you're in on the on-screen buttons
+        inBtn.setSelected(in);
+        outBtn.setSelected(!in && s.display);
+        endBtn.setSelected(!in && !s.display && s.shiftEnded);
 
         boolean shiftToday = today.equals(s.shiftDay) || in;
         vShiftLabel.setText(s.shiftNo > 1 && shiftToday ? "SHIFT " + s.shiftNo + " TOTAL (OVERTIME)" : "SHIFT TOTAL");

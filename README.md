@@ -11,7 +11,7 @@ It was made because a workplace rota system couldn't be trusted, and a personal 
 ## Features
 
 - **Works anywhere.** The phone listens for the button directly over Bluetooth – no hub, gateway or Home Assistant needed.
-- **One click in, two clicks out, hold to end the shift.** Breaks and overtime are tracked separately.
+- **One click in, two clicks out, hold to end the shift.** Breaks and overtime are tracked separately. On-screen IN / OUT / END SHIFT buttons do the same from the app.
 - **Status-bar timer** showing time in for the current shift, or the length of the current break (Android 16 Live Updates).
 - **Daily totals**, including shifts that run past midnight, and a sensible fix for forgetting to clock out.
 - **Edit the record:** add a missed clocking, move one, or delete a mistake – everything recalculates.
@@ -25,7 +25,7 @@ It was made because a workplace rota system couldn't be trusted, and a personal 
 
 ## Install
 
-1. Download `ButtonLog-1.0.0.apk` from [Releases](../../releases) and open it on your phone.
+1. Download the latest `ButtonLog-x.y.z.apk` from [Releases](../../releases) and open it on your phone.
 2. Allow installs from your browser or file manager when asked. Play Protect may warn about an unknown app – choose **Install anyway**.
 3. Open Button Log → **SYS** → **PAIR BUTTON**, allow *Nearby devices* and *Notifications*, then press your button.
 

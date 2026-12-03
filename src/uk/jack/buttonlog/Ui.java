@@ -161,10 +161,12 @@ final class Ui {
         pressed.setColor(PHOS);
         pressed.setCornerRadius(dp(skin.radiusDp));
         bg.addState(new int[] { android.R.attr.state_pressed }, pressed);
+        bg.addState(new int[] { android.R.attr.state_selected }, pressed);
         bg.addState(new int[] {}, box(PANEL2, PHOS));
         b.setBackground(bg);
         b.setTextColor(new ColorStateList(
-                new int[][] { { android.R.attr.state_pressed }, {} }, new int[] { VOID, PHOS }));
+                new int[][] { { android.R.attr.state_pressed }, { android.R.attr.state_selected }, {} },
+                new int[] { VOID, VOID, PHOS }));
         b.setClickable(true);
         b.setOnClickListener(l);
         return b;

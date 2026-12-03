@@ -88,6 +88,33 @@ public class ScanService extends Service {
         }
     };
 
+    /**
+     * An in/out press made from the app's own buttons. Goes through exactly the same rules as a
+     * Bluetooth press: same state change, buzz, status message and status-bar update.
+     */
+    static TallyCore.Result appPress(Context c, int code) {
+        String event = code == TallyCore.SINGLE ? Tally.EV_APP_IN
+                : code == TallyCore.DOUBLE ? Tally.EV_APP_OUT : Tally.EV_APP_END;
+        long wall = System.currentTimeMillis();
+        TallyCore.Result res = Tally.press(c, wall, code, event, -1);
+        if (code == TallyCore.DOUBLE) buzz(c, new long[] { 0, 60, 90, 60 });
+        else if (code == TallyCore.LONG) buzz(c, new long[] { 0, 350 });
+        else buzz(c, new long[] { 0, 70 });
+        String t = new SimpleDateFormat("EEE d MMM HH:mm", Locale.UK).format(new Date(wall));
+        status = res.message + "  (" + t + ", app)";
+        poke();
+        c.sendBroadcast(new Intent(ACTION_UPDATED).setPackage(c.getPackageName()));
+        return res;
+    }
+
+    private static void buzz(Context c, long[] pattern) {
+        if (!prefs(c).getBoolean(PREF_VIBRATE, true)) return;
+        try {
+            VibratorManager vm = c.getSystemService(VibratorManager.class);
+            if (vm != null) vm.getDefaultVibrator().vibrate(VibrationEffect.createWaveform(pattern, -1));
+        } catch (RuntimeException ignored) {}
+    }
+
     /** Refreshes the notification from outside the service (e.g. the midnight alarm). */
     static void poke() {
         ScanService s = instance;

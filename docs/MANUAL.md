@@ -1,6 +1,6 @@
 # Button Log – User Manual
 
-Version 1.0.0
+Version 1.1.0
 
 1. [What it does](#1-what-it-does)
 2. [Before you start](#2-before-you-start)
@@ -69,6 +69,8 @@ From now on a small permanent notification shows Button Log is listening. It res
 
 The buzz confirms the press registered without looking at the phone. You can turn it off in SYS.
 
+**From the app** – the STAT tab has **IN**, **OUT** and **END SHIFT** buttons beside the status panel. Tapping them does exactly the same as a single click, double click and hold, including the buzz and the status-bar timer. They're useful if the button's battery is flat or it's out of reach. These taps are logged as `app in`, `app out` and `app end shift` so they can be told apart from button presses; they count exactly the same. The button for your current state is shown filled in.
+
 **What repeated presses do**
 
 - Clicking once when you're already in is logged but changes nothing – your original start time stands.
@@ -121,6 +123,7 @@ The app has four tabs.
 ### STAT – right now
 
 - **Status:** IN or OUT, when it started, and a live timer for the current session or break.
+- **IN / OUT / END SHIFT:** on-screen versions of the button presses (see [Clocking in and out](#5-clocking-in-and-out)).
 - **Today:** a 00:00–24:00 strip showing when you were in, with a marker for now.
 - **Totals:** shift total, today's total, first in, last out and number of sessions.
 - A notice appears here after a midnight auto-out, as a reminder that it can still be undone.
@@ -222,7 +225,7 @@ Every skin keeps a separate colour for OUT so state is clear at a glance. The lo
 |---|---|
 | `timestamp` | ISO 8601 with time zone, e.g. `2026-11-17T08:58:12Z` |
 | `date`, `time` | Local date and time |
-| `event` | `single`, `double`, `long`, `manual in`, `manual out`, `manual end shift`, `auto-out (midnight)`, `midnight (still in)`, … |
+| `event` | `single`, `double`, `long`, `app in`, `app out`, `app end shift`, `manual in`, `manual out`, `manual end shift`, `auto-out (midnight)`, `midnight (still in)`, … |
 | `state` | `in` or `out` after this press |
 | `session` | On clock-outs: length of the session just ended (h:mm:ss) |
 | `tally_date` | On clock-outs: the day that session counts towards |

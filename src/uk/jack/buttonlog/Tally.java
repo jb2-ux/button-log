@@ -171,14 +171,17 @@ final class Tally {
     static final String EV_MANUAL_IN = "manual in";
     static final String EV_MANUAL_OUT = "manual out";
     static final String EV_MANUAL_END = "manual end shift";
+    static final String EV_APP_IN = "app in";
+    static final String EV_APP_OUT = "app out";
+    static final String EV_APP_END = "app end shift";
 
     /** Button code a logged event replays as; 0 for rows the app generated itself (midnight cut-offs). */
     static int codeFor(String event) {
         if (event == null) return 0;
         if (event.equals(TallyCore.EV_AUTO) || event.equals(TallyCore.EV_AUTO_REVERSED)) return 0;
-        if (event.equals(EV_MANUAL_IN) || event.equals("single")) return TallyCore.SINGLE;
-        if (event.equals(EV_MANUAL_OUT) || event.equals("double")) return TallyCore.DOUBLE;
-        if (event.equals(EV_MANUAL_END) || event.equals("long")) return TallyCore.LONG;
+        if (event.equals(EV_MANUAL_IN) || event.equals(EV_APP_IN) || event.equals("single")) return TallyCore.SINGLE;
+        if (event.equals(EV_MANUAL_OUT) || event.equals(EV_APP_OUT) || event.equals("double")) return TallyCore.DOUBLE;
+        if (event.equals(EV_MANUAL_END) || event.equals(EV_APP_END) || event.equals("long")) return TallyCore.LONG;
         if (event.equals("triple")) return 0x03;
         if (event.equals("long double")) return 0x05;
         if (event.equals("long triple")) return 0x06;

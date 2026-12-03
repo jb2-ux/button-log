@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- On-screen **IN**, **OUT** and **END SHIFT** buttons on the STAT tab. They behave exactly like a single, double and long press of the Bluetooth button, and are logged as `app in`, `app out` and `app end shift`.
+- The button matching your current state is shown filled in.
+
 ## 1.0.0 – first public release
 
 - Logs Shelly BLU Button1 presses over Bluetooth (BTHome v2), no gateway needed.
